@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#143d35" />
+    <meta name="description" content="A local, demo-only M-Pesa transaction risk review dashboard using synthetic Kenyan data." />
+    <title>PesaWatch | Transaction risk monitor</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="features.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Main navigation">
+        <a class="brand" href="#overview" aria-label="PesaWatch overview">
+          <span class="brand-mark">P</span>
+          <span><strong>PesaWatch</strong><small>KENYA RISK DESK</small></span>
+        </a>
+        <div class="workspace-label">WORKSPACE</div>
+        <nav class="main-nav">
+          <button class="nav-link is-active" data-view="overview"><span class="nav-icon">◫</span>Overview</button>
+          <button class="nav-link" data-view="queue"><span class="nav-icon">▣</span>Review queue</button>
+          <button class="nav-link" data-view="transactions"><span class="nav-icon">▤</span>Transactions</button>
+          <button class="nav-link" data-view="analytics"><span class="nav-icon">⌁</span>Analytics</button>
+          <button class="nav-link" data-view="data"><span class="nav-icon">⇪</span>Data &amp; backtest</button>
+          <button class="nav-link" data-view="rules"><span class="nav-icon">◎</span>Scoring rules</button>
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="reviewer"><span class="reviewer-avatar">JD</span><span><strong>Demo reviewer</strong><small>Local prototype</small></span></div>
+          <div class="sidebar-note"><span class="status-dot"></span>Demo environment</div>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div class="breadcrumb">Risk operations <span>/</span> <strong id="breadcrumb-current">Overview</strong></div>
+          <div class="topbar-right"><span class="demo-chip">SYNTHETIC DATA</span><span class="today-label">Kenya · KES</span></div>
+        </header>
+
+        <section class="view-panel is-visible" id="overview-view" aria-labelledby="page-title">
+          <div class="page-heading">
+            <div><p class="eyebrow">WEDNESDAY, 04 NOVEMBER 2026 <span class="live-dot"></span> LOCAL DEMO</p><h1 id="page-title">Transaction overview</h1><p class="page-description">Review risk signals across synthetic M-Pesa-style transactions.</p></div>
+            <div class="heading-actions"><button class="button button-secondary" id="live-button">▶ Start live simulation</button><button class="button button-primary" id="export-button"><span aria-hidden="true">⇩</span> Export CSV</button></div>
+          </div>
+
+          <div class="metric-grid" aria-label="Transaction summary">
+            <article class="metric metric-dark"><div class="metric-top"><span>Transactions screened</span><span class="metric-icon">↗</span></div><strong id="metric-total">0</strong><small>In the current demo feed</small></article>
+            <article class="metric"><div class="metric-top"><span>High-risk flags</span><span class="metric-icon metric-alert">!</span></div><strong id="metric-high">0</strong><small><span class="text-coral" id="metric-high-share">0%</span> of screened transactions</small></article>
+            <article class="metric"><div class="metric-top"><span>Flagged value</span><span class="metric-icon metric-amber">KSh</span></div><strong id="metric-value">KSh 0</strong><small>Value of high-risk demo items</small></article>
+            <article class="metric"><div class="metric-top"><span>Open cases</span><span class="metric-icon metric-teal">◷</span></div><strong id="metric-review">0</strong><small>Awaiting a reviewer decision</small></article>
+          </div>
+
+          <div class="content-grid">
+            <section class="panel transaction-panel" aria-labelledby="transactions-heading">
+              <div class="panel-heading">
+                <div><p class="eyebrow">MONITORING</p><h2 id="transactions-heading">Recent transactions</h2></div>
+                <button class="text-button" data-open-transactions>View all <span aria-hidden="true">→</span></button>
+              </div>
+              <div class="filters">
+                <label class="search-box"><span aria-hidden="true">⌕</span><input id="search-input" type="search" placeholder="Search ID, customer, or town" aria-label="Search transactions" /></label>
+                <label class="select-wrap"><span class="sr-only">Filter by risk</span><select id="risk-filter"><option value="all">All risk levels</option><option value="High">High risk</option><option value="Medium">Medium risk</option><option value="Low">Low risk</option></select></label>
+              </div>
+              <div class="table-wrap"><table><thead><tr><th>TRANSACTION</th><th>CUSTOMER</th><th>TYPE</th><th>AMOUNT</th><th>RISK SCORE</th><th>CASE STATUS</th><th></th></tr></thead><tbody id="transaction-rows"></tbody></table><div class="empty-state" id="empty-state" hidden>No transactions match these filters.</div></div>
+              <div class="table-footer"><span id="result-count">Showing 0 transactions</span><span>Scores are rule-based demo estimates</span></div>
+            </section>
+
+            <aside class="side-panels">
+              <section class="panel signals-panel" aria-labelledby="signals-heading">
+                <div class="panel-heading compact"><div><p class="eyebrow">WHERE TO LOOK</p><h2 id="signals-heading">Activity by town</h2></div><span class="panel-kicker">DEMO FEED</span></div>
+                <div class="location-list" id="location-list"></div>
+              </section>
+              <section class="panel signals-panel"><div class="panel-heading compact"><div><p class="eyebrow">WHY ITEMS ARE FLAGGED</p><h2>Top signals</h2></div><span class="panel-kicker">DEMO FEED</span></div><div class="location-list" id="signal-list"></div></section>
+              <section class="review-note"><div class="note-mark">i</div><div><strong>Review before action</strong><p>A flag is a prompt for investigation, not proof of fraud. This demo does not connect to Safaricom or process live payments.</p></div></section>
+            </aside>
+          </div>
+        </section>
+
+        <section class="view-panel" id="transactions-view" aria-labelledby="all-title">
+          <div class="page-heading"><div><p class="eyebrow">KENYA · SYNTHETIC TRANSACTION FEED</p><h1 id="all-title">All transactions</h1><p class="page-description">Search, filter, and export the complete demo feed.</p></div><button class="button button-primary" id="export-button-all"><span aria-hidden="true">⇩</span> Export CSV</button></div>
+          <section class="panel transaction-panel full-panel"><div class="filters"><label class="search-box"><span aria-hidden="true">⌕</span><input id="search-input-all" type="search" placeholder="Search ID, customer, or town" aria-label="Search all transactions" /></label><label class="select-wrap"><span class="sr-only">Filter by type</span><select id="type-filter-all"><option value="">All types</option></select></label><label class="select-wrap"><span class="sr-only">Filter by town</span><select id="town-filter-all"><option value="">All towns</option></select></label><label class="select-wrap"><span class="sr-only">Filter by risk</span><select id="risk-filter-all"><option value="all">All risk levels</option><option value="High">High risk</option><option value="Medium">Medium risk</option><option value="Low">Low risk</option></select></label></div><div class="table-wrap"><table><thead><tr><th>TRANSACTION</th><th>CUSTOMER</th><th>TYPE</th><th>AMOUNT</th><th>RISK SCORE</th><th>CASE STATUS</th><th></th></tr></thead><tbody id="transaction-rows-all"></tbody></table><div class="empty-state" id="empty-state-all" hidden>No transactions match these filters.</div></div><div class="table-footer"><span id="result-count-all">Showing 0 transactions</span><span>Demo only · not a production decision system</span></div></section>
+        </section>
+
+        <section class="view-panel" id="queue-view" aria-labelledby="queue-title">
+          <div class="page-heading"><div><p class="eyebrow">HUMAN REVIEW</p><h1 id="queue-title">Review queue</h1><p class="page-description">Prioritize flagged transactions, record a decision, and leave a local case note.</p></div><div class="heading-actions"><button class="button button-secondary" id="backup-button">Export backup</button><button class="button button-secondary" id="restore-button">Import backup</button><input type="file" id="restore-input" accept="application/json,.json" hidden /><button class="button button-secondary" id="reset-cases-button">Reset demo cases</button><span class="queue-count" id="queue-open-count">0 OPEN</span></div></div>
+          <section class="panel transaction-panel full-panel"><div class="filters"><label class="select-wrap"><span class="sr-only">Filter cases by status</span><select id="queue-status-filter"><option value="open">Open and in review</option><option value="all">All flagged cases</option><option value="Open">Open</option><option value="In review">In review</option><option value="Cleared">Cleared</option><option value="Confirmed suspicious">Confirmed suspicious</option></select></label><span class="bulk-bar" id="bulk-bar" hidden><strong id="bulk-count">0 selected</strong><button class="button button-secondary" data-bulk-action="assign">Assign to me</button><button class="button button-secondary" data-bulk-action="clear">Mark cleared</button><button class="button button-caution" data-bulk-action="confirm">Confirm suspicious</button></span></div><div class="table-wrap"><table><thead><tr><th class="select-cell"><input type="checkbox" id="bulk-all" aria-label="Select all visible cases" /></th><th>TRANSACTION</th><th>CUSTOMER</th><th>TYPE</th><th>AMOUNT</th><th>RISK SCORE</th><th>CASE STATUS</th><th></th></tr></thead><tbody id="queue-rows"></tbody></table><div class="empty-state" id="queue-empty-state" hidden>No cases match this queue filter.</div></div><div class="table-footer"><span id="queue-result-count">Showing 0 cases</span><span>Decisions are saved in this browser only</span></div></section>
+        </section>
+
+        <section class="view-panel" id="analytics-view" aria-labelledby="analytics-title">
+          <div class="page-heading"><div><p class="eyebrow">DEMO FEED · DESCRIPTIVE ONLY</p><h1 id="analytics-title">Analytics</h1><p class="page-description">Explore the sample feed by time, transaction type, and risk level.</p></div></div>
+          <div class="analytics-grid"><section class="panel analytics-panel"><div class="panel-heading compact"><div><p class="eyebrow">TRANSACTION VOLUME</p><h2>Activity by time of day</h2></div><span class="panel-kicker">EAT</span></div><div id="hourly-chart" class="bar-chart"></div></section><section class="panel analytics-panel"><div class="panel-heading compact"><div><p class="eyebrow">RISK MIX</p><h2>Score distribution</h2></div><span class="panel-kicker">DEMO</span></div><div id="risk-chart" class="risk-chart"></div></section><section class="panel analytics-panel type-panel"><div class="panel-heading compact"><div><p class="eyebrow">TRANSACTION BREAKDOWN</p><h2>Volume by type</h2></div><span class="panel-kicker">KES</span></div><div id="type-chart" class="type-chart"></div></section><section class="panel analytics-panel outcome-panel"><div class="panel-heading compact"><div><p class="eyebrow">REVIEW PROGRESS</p><h2>Case outcomes</h2></div><span class="panel-kicker">THIS DEVICE</span></div><div id="outcome-chart" class="risk-chart"></div></section><section class="panel analytics-summary"><p class="eyebrow">READ THIS FIRST</p><h2>Small synthetic sample</h2><p>Charts describe only the synthetic example records on this device. They are not estimates of Kenyan M-Pesa activity or evidence of fraud trends.</p></section></div>
+        </section>
+
+        <section class="view-panel" id="data-view" aria-labelledby="data-title">
+          <div class="page-heading"><div><p class="eyebrow">YOUR DATA · LOCAL ONLY</p><h1 id="data-title">Data &amp; backtest</h1><p class="page-description">Score your own transaction file in the browser and check the rules against labelled outcomes.</p></div></div>
+          <details class="panel guide" open><summary>How to use this tool</summary><ol><li><strong>Explore</strong> the sample feed on Overview, Transactions and the Review queue.</li><li><strong>Tune</strong> thresholds and points on Scoring rules, then save rule sets and compare them side by side.</li><li><strong>Load your file</strong> below (CSV with aliases, never names or phone numbers).</li><li><strong>Backtest</strong> against a <code>label</code> column (fraud / legit) to see precision, recall, a threshold curve and what a limited review team would catch.</li><li><strong>Review</strong> flagged cases, then export a CSV, print a case report, or save a backup.</li></ol></details>
+          <section class="panel upload-panel"><div class="panel-heading compact"><div><p class="eyebrow">LOAD DATA</p><h2>Upload a CSV</h2></div><span class="panel-kicker">NOT UPLOADED ANYWHERE</span></div>
+            <div class="upload-body"><div class="upload-actions"><label class="button button-primary file-button">Choose CSV file<input type="file" id="upload-input" accept=".csv,text/csv" hidden /></label><button class="button button-secondary" id="template-button">Download template</button><button class="button button-secondary" id="sample-button">Use sample data</button></div>
+            <p class="upload-status" id="upload-status" role="status" aria-live="polite"></p>
+            <p class="upload-help"><strong>Required columns:</strong> id, time (HH:MM, EAT), customer (alias), town, type, amount. <strong>Optional:</strong> date, recipient (alias), recent_count, new_recipient, location_changed, sim_swap, reversal (true/false), label (fraud/legit).<br />The file is read in this browser and not sent anywhere. Rows containing phone-number-like values are skipped. Up to 5,000 rows and 2 MB.</p></div></section>
+          <section class="panel backtest-panel"><div class="panel-heading"><div><p class="eyebrow">EVALUATION</p><h2>Backtest against labels</h2></div><label class="select-wrap"><span class="sr-only">Flagging threshold</span><select id="backtest-threshold"><option value="60">Flag at High (score ≥ 60)</option><option value="30">Flag at Medium+ (score ≥ 30)</option></select></label></div><div class="bt-controls"><label for="capacity-input">Review capacity: top</label><input type="number" id="capacity-input" min="1" max="500" value="5" /><span>cases by score</span></div><div id="backtest-results" class="backtest-body" aria-live="polite"></div></section>
+        </section>
+
+        <section class="view-panel" id="rules-view" aria-labelledby="rules-title">
+          <div class="page-heading"><div><p class="eyebrow">TRANSPARENT BASELINE</p><h1 id="rules-title">Scoring rules</h1><p class="page-description">Each transaction receives a 0–100 score from these illustrative signals. Adjust thresholds and points to see the effect live.</p></div><div class="heading-actions"><button class="button button-secondary" id="reset-rules-button">Reset to defaults</button><button class="button button-secondary" id="test-rules-button">Run demo test</button></div></div>
+          <section class="panel rules-panel"><div class="rules-intro"><span class="rule-scale">0—100</span><div><h2>How a demo score is formed</h2><p>Signals add points, capped at 100. Higher scores indicate more reasons to review, not confirmed fraud.</p></div></div><div class="rule-impact" id="rule-impact" aria-live="polite"></div><div class="rule-list" id="rule-list"></div><div class="thresholds"><div><span class="risk-dot low-dot"></span><strong>Low</strong><span>0–29</span></div><div><span class="risk-dot medium-dot"></span><strong>Medium</strong><span>30–59</span></div><div><span class="risk-dot high-dot"></span><strong>High</strong><span>60–100</span></div></div></section>
+          <section class="panel rule-test-panel" id="rule-test-results" hidden aria-live="polite"></section>
+          <section class="panel ruleset-panel"><div class="panel-heading compact"><div><p class="eyebrow">SCENARIOS</p><h2>Saved rule sets</h2></div><span class="panel-kicker">THIS BROWSER</span></div><div class="ruleset-body"><div class="ruleset-save"><label class="search-box"><input id="ruleset-name" maxlength="30" placeholder="Name your current settings" aria-label="Rule set name" /></label><button class="button button-primary" id="ruleset-save-button">Save current</button></div><div id="ruleset-list" class="ruleset-list"></div><div class="table-wrap"><table class="compare-table"><thead><tr><th>RULE SET</th><th>HIGH</th><th>MEDIUM</th><th>LOW</th><th>PRECISION</th><th>RECALL</th><th>FALSE-POS.</th></tr></thead><tbody id="ruleset-compare"></tbody></table></div><p class="upload-help">Comparison runs each set on the loaded data. Precision, recall and false-positive rate use rows with a label and the flag threshold chosen on the Data &amp; backtest page. Presets are illustrative starting points, not recommendations.</p></div></section>
+          <section class="review-note rules-warning"><div class="note-mark">!</div><div><strong>Not calibrated for real payments</strong><p>These hand-set thresholds are only for demonstrating a workflow. A real system needs authorized, representative, labeled data, validation, privacy controls, and a human review process.</p></div></section>
+        </section>
+
+        <footer class="app-footer"><span>PesaWatch prototype</span><span>Kenya · KES · Synthetic data only</span></footer>
+      </main>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+    <div id="print-report" aria-hidden="true"></div>
+    <dialog id="detail-dialog" class="detail-dialog"><form method="dialog"><button class="dialog-close" aria-label="Close transaction details">×</button></form><div id="detail-content"></div></dialog>
+  </body>
+</html>

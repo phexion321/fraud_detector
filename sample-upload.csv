@@ -1,0 +1,11 @@
+id,date,time,customer,town,type,amount,recipient,recent_count,new_recipient,location_changed,sim_swap,reversal,label
+U001,05 Nov,08:15,Customer A,Nairobi,Buy goods,1500,R-A1,1,false,false,false,false,legit
+U002,05 Nov,09:02,Customer B,Mombasa,Send money,60000,R-B1,2,true,false,false,false,fraud
+U003,05 Nov,09:20,Customer C,Kisumu,Send money,22000,R-B1,3,true,true,false,false,fraud
+U004,05 Nov,10:41,Customer D,Nakuru,Paybill,4200,R-D1,1,false,false,false,false,legit
+U005,05 Nov,11:30,Customer E,Eldoret,Withdraw,8000,R-E1,9,false,false,false,true,fraud
+U006,05 Nov,12:05,Customer F,Thika,Send money,15000,R-F1,2,false,false,false,false,legit
+U007,05 Nov,02:33,Customer G,Nairobi,Send money,35000,R-B1,4,true,true,true,false,fraud
+U008,05 Nov,14:12,Customer H,Nairobi,Buy goods,950,R-H1,1,false,false,false,false,legit
+U009,05 Nov,15:48,Customer I,Mombasa,Send money,10000,R-I1,2,true,false,false,false,legit
+U010,05 Nov,16:20,Customer J,Kisumu,Paybill,2600,R-J1,1,false,false,false,false,legit
